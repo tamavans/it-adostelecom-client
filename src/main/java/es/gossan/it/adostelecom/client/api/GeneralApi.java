@@ -44,7 +44,7 @@ public class GeneralApi {
         this.apiClient = apiClient;
     }
 
-    private Call cdrsJsonGETCall(Date startDate, Date endDate, int empresaCode, final ProgressResponseBody.ProgressListener progressListener,
+    private Call cdrsJsonGETCall(Date startDate, Date endDate, Integer empresaCode, final ProgressResponseBody.ProgressListener progressListener,
             final ProgressRequestBody.ProgressRequestListener progressRequestListener) throws ApiException {
         Object localVarPostBody = null;
 
@@ -55,7 +55,9 @@ public class GeneralApi {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         localVarQueryParams.add(new Pair("start-date", sdf.format(startDate)));
         localVarQueryParams.add(new Pair("end-date", sdf.format(endDate)));
-        localVarQueryParams.add(new Pair("empresa-code", String.valueOf(empresaCode)));
+
+        if (empresaCode != null)
+            localVarQueryParams.add(new Pair("empresa-code", String.valueOf(empresaCode)));
 
         List<Pair> localVarCollectionQueryParams = new ArrayList<>();
 
@@ -91,26 +93,27 @@ public class GeneralApi {
                 localVarFormParams, localVarAuthNames, progressRequestListener);
     }
 
-    private Call cdrsJsonGETValidateBeforeCall(Date startDate, Date endDate, int empresaCode,
+    private Call cdrsJsonGETValidateBeforeCall(Date startDate, Date endDate, Integer empresaCode,
             final ProgressResponseBody.ProgressListener progressListener, final ProgressRequestBody.ProgressRequestListener progressRequestListener)
             throws ApiException {
 
         return cdrsJsonGETCall(startDate, endDate, empresaCode, progressListener, progressRequestListener);
     }
 
-    public CdrsJsonResponseDTO cdrsJsonGET(Date startDate, Date endDate, int empresaCode) throws ApiException {
+    public CdrsJsonResponseDTO cdrsJsonGET(Date startDate, Date endDate, Integer empresaCode) throws ApiException {
         ApiResponse<CdrsJsonResponseDTO> resp = cdrsJsonGETWithHttpInfo(startDate, endDate, empresaCode);
         return resp.getData();
     }
 
-    private ApiResponse<CdrsJsonResponseDTO> cdrsJsonGETWithHttpInfo(Date startDate, Date endDate, int empresaCode) throws ApiException {
+    private ApiResponse<CdrsJsonResponseDTO> cdrsJsonGETWithHttpInfo(Date startDate, Date endDate, Integer empresaCode) throws ApiException {
         Call call = cdrsJsonGETValidateBeforeCall(startDate, endDate, empresaCode, null, null);
         Type localVarReturnType = new TypeToken<CdrsJsonResponseDTO>() {
         }.getType();
         return apiClient.execute(call, localVarReturnType);
     }
 
-    public Call cdrsJsonGETAsync(Date startDate, Date endDate, int empresaCode, final ApiCallback<CdrsJsonResponseDTO> callback) throws ApiException {
+    public Call cdrsJsonGETAsync(Date startDate, Date endDate, Integer empresaCode, final ApiCallback<CdrsJsonResponseDTO> callback)
+            throws ApiException {
 
         ProgressResponseBody.ProgressListener progressListener = null;
         ProgressRequestBody.ProgressRequestListener progressRequestListener = null;
