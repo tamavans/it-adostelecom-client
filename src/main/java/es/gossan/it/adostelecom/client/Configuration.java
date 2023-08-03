@@ -5,7 +5,6 @@ import es.gossan.it.rest.client.auth.ApiKeyAuth;
 import es.gossan.it.rest.client.auth.ApiKeyAuthLocationEnum;
 
 public class Configuration {
-    private static ApiClient defaultApiClient = new ApiClient();
 
     private Configuration() {
 
@@ -17,20 +16,11 @@ public class Configuration {
      * @return Default API client
      */
     public static ApiClient getDefaultApiClient() {
+        ApiClient defaultApiClient = new ApiClient();
         defaultApiClient.getAuthentications().clear();
         defaultApiClient.getAuthentications().put("Bearer", new ApiKeyAuth(ApiKeyAuthLocationEnum.HEADER, "token"));
         defaultApiClient.setVerifyingSsl(false);
         defaultApiClient.setDebugging(true);
         return defaultApiClient;
-    }
-
-    /**
-     * Set the default API client, which would be used when creating API instances without providing an API client.
-     *
-     * @param apiClient
-     *            API client
-     */
-    public static void setDefaultApiClient(ApiClient apiClient) {
-        defaultApiClient = apiClient;
     }
 }
